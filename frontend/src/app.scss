@@ -1,0 +1,87 @@
+html {
+    height: 100%;
+    width: 100%;
+    margin: 0px;
+}
+
+.field {
+    display: flex;
+    flex-direction: column;
+    align-content: center;
+    align-items: center;
+}
+
+$table-size: min(85vh, 85vw);
+
+.game {
+    display: grid;
+    grid-template-columns: 1fr 9fr 1fr;
+    grid-template-rows: 1fr 9fr 1fr;
+    grid-template-areas:
+        "toi toi shimo"
+        "kami disc shimo"
+        "kami player player";
+    width: $table-size;
+    height: $table-size;
+    border: 2px solid black;
+    background-color: rgb(58, 170, 160);
+}
+
+.player-field {
+    grid-area: player;
+}
+
+.shimocha-field {
+    grid-area: shimo;
+}
+
+.kamicha-field {
+    grid-area: kami;
+}
+
+.toimen-field {
+    grid-area: toi;
+}
+
+.game > div {
+    border: 1px solid blueviolet;
+}
+
+.discards {
+    grid-area: disc;
+    display: grid;
+    width: 100%;
+    height: 100%;
+    margin: 0px;
+    padding: 0px;
+    grid-template-rows: auto auto auto;
+    grid-template-columns: auto auto auto;
+    grid-template-areas:
+        ".. toidisc .."
+        "kamidisc plate shimodisc"
+        ".. playerdisc ..";
+}
+
+.toimen-discard {
+    grid-area: toidisc;
+}
+
+.kamicha-discard {
+    grid-area: kamidisc;
+}
+
+.shimocha-discard {
+    grid-area: shimodisc;
+}
+
+.player-discard {
+    grid-area: playerdisc;
+}
+
+.centre-plate {
+    grid-area: plate;
+}
+
+.discards > div {
+    border: 1px solid palevioletred;
+}
